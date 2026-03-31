@@ -1,0 +1,30 @@
+# Credentials & environment
+config.env
+data/ig_session.json
+
+# Runtime data
+data/preview.jpg
+data/settings.json
+data/clips/
+data/timelapse/
+
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

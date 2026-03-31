@@ -1,0 +1,21 @@
+services:
+  camera-gram:
+    build: .
+    env_file: config.env
+    environment:
+      - TZ=America/New_York
+    volumes:
+      - ./data:/data
+      # Optional: mount external directories for clips/timelapse backup
+      # - /path/to/your/clips:/data/clips
+      # - /path/to/your/timelapse:/data/timelapse
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
